@@ -1,0 +1,44 @@
+/**
+ * Global styles and Tailwind entry.
+ * - Full-height layout for html/body/#root with overflow control.
+ * - Custom scrollbar styling (thin, dark theme).
+ */
+@import "tailwindcss";
+
+/* Full viewport height and prevent horizontal scroll */
+html {
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  height: 100%;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+#root {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Scrollbar: thin, theme color #2b3139 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2b3139 transparent;
+}
+
+/* WebKit scrollbar (Chrome, Safari, Edge) */
+*::-webkit-scrollbar {
+  width: 4px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #2b3139;
+  border-radius: 2px;
+}
