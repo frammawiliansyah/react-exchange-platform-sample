@@ -1,101 +1,109 @@
 # React Exchange Platform
 
-Dashboard exchange multi-asset (crypto, saham, forex) berbasis React + Vite + TypeScript. **Frontend only** — tidak ada backend atau API nyata; semua data pasar dan order menggunakan **mock data**.
+Multi-asset exchange dashboard (crypto, stocks, forex) built with React + Vite + TypeScript. **Frontend only** — no backend or real API; all market and order data uses **mock data**.
 
 ---
 
 ## Tech Stack
 
-| Kategori   | Teknologi |
-|-----------|-----------|
+| Category  | Technology |
+|-----------|------------|
 | Framework | React 19 |
 | Build     | Vite 7 |
-| Bahasa    | TypeScript |
+| Language  | TypeScript |
 | Styling   | Tailwind CSS v4 (`@tailwindcss/vite`) |
 | State     | Zustand |
 | Chart     | lightweight-charts |
 
-Tema: dark (`#0b0e11`, `#1e2329`, `#2b3139`) dengan aksen kuning (`#facc15`).
+Theme: dark (`#0b0e11`, `#1e2329`, `#2b3139`) with yellow accent (`#facc15`).
 
 ---
 
-## Cara Menjalankan
+## Getting Started
 
 ```bash
-# Install dependensi
+# Install dependencies
 npm install
 
 # Development (hot reload)
 npm run dev
 
-# Build production
+# Production build
 npm run build
 
-# Preview build production
+# Preview production build locally
 npm run preview
 ```
 
-Setelah `npm run dev`, buka URL yang ditampilkan (biasanya `http://localhost:5173`).
+After `npm run dev`, open the URL shown (typically `http://localhost:5173`).
 
 ---
 
-## Struktur Folder `src/`
+## Project Structure (`src/`)
 
 ```
 src/
 ├── main.tsx              # Entry: mount React + global CSS
-├── App.tsx               # Layout utama: Header + 3 kolom (Watchlist | Center | OrderBook+OrderForm)
+├── App.tsx               # Root layout: Header + 3 columns (Watchlist | Center | OrderBook+OrderForm)
 ├── index.css             # Global styles + Tailwind + scrollbar
 ├── components/           # UI components
-│   ├── Header.tsx        # Logo, nav (Trade/Markets/Portfolio/History), waktu, Live, Notifications
-│   ├── Watchlist.tsx     # Tabs Crypto/Stocks/Forex + daftar ticker (pilih = selectedSymbol)
-│   ├── AssetStats.tsx    # Harga, 24h range, kartu stat (volume, high, low, spread, bid, ask)
-│   ├── Chart.tsx        # Candlestick (lightweight-charts) untuk selected symbol
-│   ├── OrderBook.tsx     # Order book (asks/bids) dari mock, mid price
-│   ├── OrderForm.tsx     # Form place order (Buy/Sell, Market/Limit, amount, reduce-only)
+│   ├── Header.tsx        # Logo, nav (Trade/Markets/Portfolio/History), time, Live, Notifications
+│   ├── Watchlist.tsx     # Tabs Crypto/Stocks/Forex + ticker list (select = selectedSymbol)
+│   ├── AssetStats.tsx    # Price, 24h range, stat cards (volume, high, low, spread, bid, ask)
+│   ├── Chart.tsx         # Candlestick (lightweight-charts) for selected symbol
+│   ├── OrderBook.tsx     # Order book (asks/bids) from mock, mid price
+│   ├── OrderForm.tsx     # Place order form (Buy/Sell, Market/Limit, amount, reduce-only)
 │   ├── TradingTabs.tsx   # Tab Positions | Open Orders
-│   ├── Positions.tsx     # Daftar posisi (mock) + summary PnL/margin
-│   └── OpenOrders.tsx    # Daftar open order (mock) + summary
+│   ├── Positions.tsx    # Position list (mock) + PnL/margin summary
+│   └── OpenOrders.tsx   # Open order list (mock) + summary
 ├── store/
 │   └── marketStore.ts    # Zustand: tickers, prices, directions, selectedSymbol, selectedAssetClass, candles
 ├── hooks/
-│   └── useMarketStream.ts # Simulasi stream: price tick + candle append; reload candles on symbol change
+│   └── useMarketStream.ts # Simulated stream: price tick + candle append; reload candles on symbol change
 ├── utils/
 │   ├── format.ts         # formatPrice, formatVolume, formatPercent, formatSpread, formatRelativeTime
-│   └── mockData.ts       # simulatePriceTick, generateHistoricalCandles, getMockOrderBook, MOCK_* 
+│   └── mockData.ts       # simulatePriceTick, generateHistoricalCandles, getMockOrderBook, MOCK_*
 └── types/
-    └── market.ts         # AssetClass, Ticker, MarketPrice, CandleData, OrderBookLevel, Position, OpenOrder, dll.
+    └── market.ts         # AssetClass, Ticker, MarketPrice, CandleData, OrderBookLevel, Position, OpenOrder, etc.
 ```
 
 ---
 
-## Fitur Utama
+## Main Features
 
-- **Header**: Logo "EX", navigasi (Trade, Markets, Portfolio, History), waktu server, badge "Live", tombol Notifications.
-- **Watchlist (kiri)**: Filter Crypto / Stocks / Forex; daftar ticker dengan harga dan perubahan 24j. Klik ticker untuk memilih simbol (mengubah chart, order book, dan stat).
-- **Tengah**: 
-  - **AssetStats**: Harga terakhir, perubahan 24j, bar range 24j, kartu Volume / High / Low / Spread / Bid / Ask.
-  - **Chart**: Grafik candlestick 1m untuk simbol terpilih; ukuran mengikuti container (ResizeObserver).
-  - **TradingTabs**: **Positions** (posisi terbuka mock) dan **Open Orders** (order terbuka mock).
-- **Kanan**: 
-  - **Order Book**: Asks (merah) di atas, mid price, bids (hijau) di bawah; data dari `getMockOrderBook(symbol, mid)`.
-  - **Place Order**: Buy/Sell, Market/Limit, amount (quick %), limit price (Last/Bid/Ask), reduce-only; summary total & fee; submit hanya log ke console.
+- **Header**: Logo "EX", nav (Trade, Markets, Portfolio, History), server time, "Live" badge, Notifications button.
+- **Watchlist (left)**: Filter Crypto / Stocks / Forex; ticker list with price and 24h change. Click a ticker to select symbol (updates chart, order book, and stats).
+- **Center**:
+  - **AssetStats**: Last price, 24h change, 24h range bar, Volume / High / Low / Spread / Bid / Ask cards.
+  - **Chart**: 1m candlestick chart for selected symbol; size follows container (ResizeObserver).
+  - **TradingTabs**: **Positions** (mock open positions) and **Open Orders** (mock open orders).
+- **Right**:
+  - **Order Book**: Asks (red) above, mid price, bids (green) below; data from `getMockOrderBook(symbol, mid)`.
+  - **Place Order**: Buy/Sell, Market/Limit, amount (quick %), limit price (Last/Bid/Ask), reduce-only; total & fee summary; submit logs to console only.
 
-Tidak ada autentikasi, tidak ada API backend. Semua harga dan order book dihasilkan di frontend (mock).
+No authentication, no backend API. All prices and order book are generated on the frontend (mock).
 
 ---
 
 ## Scripts
 
-| Perintah       | Deskripsi |
-|----------------|-----------|
-| `npm run dev`  | Server development dengan HMR |
-| `npm run build`| `tsc -b` lalu `vite build` |
-| `npm run preview` | Menjalankan build production secara lokal |
-| `npm run lint` | Menjalankan ESLint |
+| Command            | Description |
+|--------------------|-------------|
+| `npm run dev`      | Development server with HMR |
+| `npm run build`    | `tsc -b` then `vite build` |
+| `npm run preview`  | Serve production build locally |
+| `npm run lint`     | Run ESLint |
 
 ---
 
-## Lisensi
+## About the Author
 
-Private (sesuai `package.json`).
+**Framma Akbar** — Tech Leader & Strategist.
+
+For more: [framma.id](https://framma.id/)
+
+---
+
+## License
+
+Private (as per `package.json`).
